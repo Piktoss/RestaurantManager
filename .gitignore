@@ -22,6 +22,7 @@
 AGENTS.md
 docs/*
 !docs/DECISIONS.md
+!docs/modele.md
 !docs/INSTALL.md
 !docs/FIXTURES.md
 !docs/PLAN-04-VALIDATION.md
