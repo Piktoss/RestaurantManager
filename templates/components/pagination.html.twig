@@ -1,0 +1,8 @@
+{% if listing.total > 0 %}
+    {% set route = app.request.attributes.get('_route') %}
+    {% set params = app.request.query.all|merge(app.request.attributes.get('_route_params')) %}
+    <nav class="pagination" aria-label="Pagination"><span>{{ listing.total }} résultat{{ listing.total > 1 ? 's' : '' }} · Page {{ listing.page }} / {{ listing.pages }}</span><div>
+    {% if listing.page > 1 %}<a class="btn btn--secondary" href="{{ path(route, params|merge({page: listing.page - 1})) }}">Précédent</a>{% endif %}
+    {% if listing.page < listing.pages %}<a class="btn btn--secondary" href="{{ path(route, params|merge({page: listing.page + 1})) }}">Suivant</a>{% endif %}
+    </div></nav>
+{% endif %}

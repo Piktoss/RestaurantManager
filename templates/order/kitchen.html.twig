@@ -1,0 +1,10 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% set page_title = 'Cuisine' %}
+{% block content %}
+    <div class="page-heading"><div><p class="eyebrow">AU CŒUR DU SERVICE</p><h1>Le passe</h1><p class="page-description">Chaque table, chaque plat, au bon moment.</p></div><a class="btn btn--secondary" href="{{ path('production_index') }}">{{ icons.icon('flame') }} Production</a></div>
+    <div data-controller="poll" data-poll-url-value="{{ path('kitchen_fragment') }}" data-poll-kind-value="kitchen" data-action="visibilitychange@document->poll#visibility input->poll#dirty change->poll#dirty">
+        <div class="sync-bar"><span data-poll-target="status" role="status" aria-live="polite">Actualisation automatique toutes les 8 secondes</span><a class="btn btn--quiet" href="{{ path('kitchen_board') }}" data-action="poll#refresh">{{ icons.icon('refresh') }} Actualiser</a></div>
+        {% include 'order/_board.html.twig' %}
+    </div>
+{% endblock %}

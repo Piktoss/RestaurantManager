@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+
+{% macro nav(route, label, icon, active) %}
+    {% import 'components/icons.html.twig' as icons %}
+    <a class="nav-link {{ active ? 'is-active' : '' }}" href="{{ path(route) }}" title="{{ label }}" {% if active %}aria-current="page"{% endif %}>{{ icons.icon(icon) }}<span>{{ label }}</span></a>
+{% endmacro %}
+
+{% block body_attributes %}class="application" data-controller="shell" data-action="keydown.esc@window->shell#close turbo:before-cache@document->shell#reset"{% endblock %}
+{% block body %}
+    {% set route = app.request.attributes.get('_route') %}
+    {% set manager = is_granted('ROLE_MANAGER') %}
+    {% set kitchen = manager or is_granted('ROLE_CHEF') %}
+    {% set waiter = manager or is_granted('ROLE_WAITER') %}
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <button type="button" class="sidebar-backdrop" data-shell-target="backdrop" data-action="shell#close" tabindex="-1" aria-label="Fermer la navigation" hidden></button>
+    <aside class="sidebar" id="main-navigation" data-shell-target="sidebar" aria-label="Navigation principale">
+        <button type="button" class="icon-button sidebar-close" data-action="shell#close" aria-label="Fermer la navigation">{{ icons.icon('close') }}</button>
+        <a href="{{ path('app_home') }}" class="brand" aria-label="Maison, revenir à l’accueil"><img src="{{ asset('images/maison.svg') }}" width="38" height="38" alt=""><span>maison<span class="brand__caption">L’ART DU SERVICE</span></span></a>
+        <div class="sidebar__intro"><span class="sidebar__intro-line"></span><span>Votre espace restaurant</span></div>
+        <nav class="sidebar__nav">
+            <p class="nav-group">Le service</p>
+            {% if manager %}{{ _self.nav('manager_home', 'Vue d’ensemble', 'home', route == 'manager_home') }}{% endif %}
+            {% if waiter %}{{ _self.nav('dining_room', 'Salle & tables', 'grid', route == 'dining_room') }}{{ _self.nav('order_list', 'Commandes', 'receipt', route starts with 'order_') }}{% endif %}
+            {% if kitchen %}{{ _self.nav('kitchen_board', 'Cuisine', 'chef', route starts with 'kitchen_') }}{% endif %}
+            {{ _self.nav('dish_list', 'La carte', 'book', route starts with 'dish_') }}
+            {{ _self.nav('menu_list', 'Menus composés', 'plate', route starts with 'menu_') }}
+            {% if waiter %}{{ _self.nav('bill_list', 'Factures', 'receipt', route starts with 'bill_') }}{% endif %}
+            {% if kitchen %}<p class="nav-group">Les coulisses</p>{{ _self.nav('stock_list', 'Stocks', 'box', route starts with 'stock_') }}{{ _self.nav('production_index', 'Production', 'flame', route starts with 'production_') }}{{ _self.nav('waste_index', 'Pertes', 'trash', route starts with 'waste_') }}{% endif %}
+            {% if manager %}<p class="nav-group">La maison</p>{{ _self.nav('ingredient_list', 'Ingrédients & recettes', 'leaf', route starts with 'ingredient_') }}{{ _self.nav('pricing_list', 'Tarification', 'sliders', route starts with 'pricing_') }}{{ _self.nav('purchase_list', 'Achats & fournisseurs', 'truck', route starts with 'purchase_' or route starts with 'supplier_' or route starts with 'product_') }}{{ _self.nav('inventory_list', 'Inventaires', 'clipboard', route starts with 'inventory_') }}{{ _self.nav('team_index', 'Équipe', 'users', route == 'team_index') }}{% endif %}
+        </nav>
+        <div class="sidebar__footer">{{ icons.icon('leaf') }}<span>Le soin, dans chaque détail.</span></div>
+    </aside>
+    <div class="app-main" data-shell-target="main">
+        <header class="topbar"><div class="topbar__left"><button type="button" class="icon-button" data-shell-target="toggle" data-action="shell#toggle" aria-controls="main-navigation" aria-expanded="true" aria-label="Ouvrir ou réduire la navigation">{{ icons.icon('panel') }}</button><span class="breadcrumb">Maison <span>/</span> <strong>{{ page_title|default('Votre restaurant') }}</strong></span></div>
+            <details class="account-menu"><summary><span class="avatar">{{ app.user.firstName|slice(0, 1) }}{{ app.user.lastName|slice(0, 1) }}</span><span class="account-menu__name">{{ app.user.firstName }} {{ app.user.lastName }}<small>{{ app.user.role.value|label_fr }}</small></span>{{ icons.icon('chevron') }}</summary><div class="account-menu__panel"><p>{{ app.user.email }}</p><form method="post" action="{{ path('auth_logout') }}" data-turbo="false"><input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}"><button class="btn btn--quiet" type="submit">{{ icons.icon('logout') }} Se déconnecter</button></form></div></details>
+        </header>
+        <main id="main-content" class="content" tabindex="-1">
+            {% for type, messages in app.flashes %}{% for message in messages %}<div class="alert alert--{{ type }} flash" role="{{ type == 'danger' ? 'alert' : 'status' }}" data-controller="flash"><span>{{ icons.icon(type == 'success' ? 'check' : 'alert') }} {{ message }}</span><button class="icon-button" aria-label="Fermer le message" type="button" data-action="flash#dismiss">{{ icons.icon('close') }}</button></div>{% endfor %}{% endfor %}
+            {% if app.request.isMethod('POST') %}<div class="alert alert--danger" role="alert">La demande n’a pas été confirmée. Vérifiez les messages du formulaire ; si les données ont changé, actualisez la page avant de réessayer.</div>{% endif %}
+            {% block content %}{% endblock %}
+            <footer class="content-footer"><span>MAISON</span> Une attention à chaque service.</footer>
+        </main>
+    </div>
+    <dialog class="confirm-dialog" data-shell-target="dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description"><form method="dialog"><span class="dialog-icon">{{ icons.icon('alert') }}</span><h2 id="confirm-title">Confirmer cette action</h2><p id="confirm-description" data-shell-target="description"></p><div class="dialog-actions"><button class="btn btn--secondary" value="cancel" autofocus>Revenir</button><button class="btn btn--primary" value="confirm">Confirmer</button></div></form></dialog>
+{% endblock %}

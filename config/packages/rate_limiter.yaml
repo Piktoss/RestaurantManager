@@ -1,0 +1,10 @@
+framework:
+    rate_limiter:
+        invitation_create:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+        invitation_accept:
+            policy: sliding_window
+            limit: 10
+            interval: '15 minutes'

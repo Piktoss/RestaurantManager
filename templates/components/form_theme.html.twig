@@ -1,0 +1,28 @@
+{% use 'form_div_layout.html.twig' %}
+
+{% block form_start %}
+    {% set attr = attr|merge({id: attr.id|default(id), 'data-turbo': 'false', 'data-controller': (attr['data-controller']|default('') ~ ' submit')|trim, 'data-action': (attr['data-action']|default('') ~ ' submit->submit#start')|trim}) %}
+    {{ parent() }}
+{% endblock %}
+
+{% block form_row %}
+    {% set row_attr = row_attr|merge({class: (row_attr.class|default('') ~ ' field' ~ (not valid ? ' field--invalid' : ''))|trim}) %}
+    {% if help %}{% set attr = attr|merge({'aria-describedby': id ~ '_help'}) %}{% endif %}
+    {% if not valid %}{% set attr = attr|merge({'aria-invalid': 'true', 'aria-describedby': (attr['aria-describedby']|default('') ~ ' ' ~ id ~ '_errors')|trim}) %}{% endif %}
+    <div{% with {attr: row_attr} %}{{ block('attributes') }}{% endwith %}>
+        {{ form_label(form, null, {label_attr: compound ? label_attr|merge({id: id ~ '_label'}) : label_attr}) }}{{ form_widget(form, {attr: attr}) }}{{ form_help(form) }}{{ form_errors(form) }}
+    </div>
+{% endblock %}
+
+{% block form_errors %}
+    {% if errors|length > 0 %}<ul class="field-errors" id="{{ id }}_errors">{% for error in errors %}<li>{{ error.message }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}
+
+{% block collection_widget %}
+    {% set prototypeMarkup %}{% if prototype is defined %}<div class="collection-row" data-collection-target="row">{{ form_widget(prototype) }}<button type="button" class="btn btn--quiet collection-remove" data-action="collection#remove" aria-label="Retirer cette ligne">Retirer</button></div>{% endif %}{% endset %}
+    <div class="collection" id="{{ id }}" role="group" aria-labelledby="{{ id }}_label" {% if attr['aria-describedby'] is defined %}aria-describedby="{{ attr['aria-describedby'] }}"{% endif %} data-controller="collection" data-collection-index-value="{{ form|length }}" data-collection-prototype-value="{{ prototypeMarkup|e('html_attr') }}">
+        <div data-collection-target="list">{% for child in form %}<div class="collection-row" data-collection-target="row">{{ form_widget(child) }}<button type="button" class="btn btn--quiet collection-remove" data-action="collection#remove" aria-label="Retirer cette ligne">Retirer</button></div>{% endfor %}</div>
+        <button type="button" class="btn btn--secondary" data-action="collection#add">Ajouter une ligne</button>
+        <span class="sr-only" aria-live="polite" data-collection-target="status"></span>
+    </div>
+{% endblock %}

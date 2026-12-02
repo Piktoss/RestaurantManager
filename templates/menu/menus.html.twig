@@ -1,0 +1,8 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Menus composés' %}
+{% block content %}
+    <div class="page-heading"><div><p class="eyebrow">UN ACCORD PARFAIT</p><h1>Menus composés</h1><p class="page-description">Une entrée, un plat, un dessert. Une expérience complète.</p></div>{% if is_granted('ROLE_MANAGER') %}<a class="btn btn--primary" href="{{ path('menu_new') }}">{{ icons.icon('plus') }} Nouveau menu</a>{% endif %}</div>
+    <div class="menu-grid">{% for menu in menus %}<article class="card composed-menu"><div class="composed-menu__heading"><span class="eyebrow">LA SÉLECTION MAISON</span>{{ ui.badge(menu.is_active ? 'active' : 'inactive', menu.is_active ? 'Actif' : 'Inactif') }}</div><h2>{{ menu.name }}</h2><p>{{ menu.description }}</p>{% if not is_granted('ROLE_CHEF') %}<p class="menu-price">{{ menu.selling_price|mad }}<small>Prix fixe · par personne</small></p>{% endif %}{% for category in ['STARTER', 'MAIN_COURSE', 'DESSERT'] %}<div class="menu-category"><h3>{{ category|label_fr }}</h3><ul>{% for option in menu.options|filter(o => o.category == category) %}<li>{{ option.name }}{% if not option.is_active or not option.is_available %}<small>Indisponible</small>{% endif %}</li>{% else %}<li class="text-danger">Aucun choix renseigné</li>{% endfor %}</ul></div>{% endfor %}{% if is_granted('ROLE_MANAGER') %}<a class="btn btn--secondary btn--full" href="{{ path('menu_edit', {id: menu.id}) }}">Modifier le menu</a>{% endif %}</article>{% else %}<div class="card">{{ ui.empty('Aucun menu composé', 'Les menus de la maison apparaîtront ici.', 'plate') }}</div>{% endfor %}</div>
+{% endblock %}

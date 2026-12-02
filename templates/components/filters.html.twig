@@ -1,0 +1,9 @@
+{% import 'components/icons.html.twig' as icons %}
+<form method="get" class="filters" role="search" data-turbo="false">
+    <div class="search-field"><label class="sr-only" for="list-search">Rechercher</label>{{ icons.icon('search') }}<input id="list-search" name="q" type="search" placeholder="Rechercher…" value="{{ app.request.query.get('q') }}" maxlength="255"></div>
+    {% if categories|default(false) %}<label class="sr-only" for="list-category">Catégorie</label><select id="list-category" name="category"><option value="">Toutes les catégories</option>{% for value, label in {STARTER: 'Entrées', MAIN_COURSE: 'Plats', DESSERT: 'Desserts'} %}<option value="{{ value }}" {{ app.request.query.get('category') == value ? 'selected' : '' }}>{{ label }}</option>{% endfor %}</select>{% endif %}
+    {% if types|default(false) %}<label class="sr-only" for="list-type">Type</label><select id="list-type" name="type"><option value="">Tous les ingrédients</option><option value="RAW" {{ app.request.query.get('type') == 'RAW' ? 'selected' : '' }}>Bruts</option><option value="PREPARED" {{ app.request.query.get('type') == 'PREPARED' ? 'selected' : '' }}>Préparations</option></select>{% endif %}
+    {% if stock|default(false) %}<label class="check-label"><input type="checkbox" name="low" value="1" {{ app.request.query.getBoolean('low') ? 'checked' : '' }}> Sous le seuil</label>{% endif %}
+    <button class="btn btn--secondary" type="submit">Filtrer</button>
+    {% if app.request.query.count %}<a class="text-link" href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')) }}">Réinitialiser</a>{% endif %}
+</form>

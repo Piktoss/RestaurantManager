@@ -1,0 +1,13 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Pertes' %}
+{% block content %}
+    {{ ui.header('CHAQUE GESTE SE MESURE', 'Déclarer une perte', 'Enregistrez les pertes de matières premières et de préparations.') }}
+    <div class="form-layout"><section class="card form-card" data-controller="stock-preview" data-stock-preview-url-value="{{ path('stock_snapshot', {id: 0}) }}">
+        <p class="stock-preview" data-stock-preview-target="output" aria-live="polite">{% if selected %}Disponible : {{ selected.available_quantity|quantity }} {{ selected.unit|label_fr }} · Réservé : {{ selected.reserved_quantity|quantity }}{% else %}Choisissez un ingrédient pour consulter sa disponibilité.{% endif %}</p>
+        {{ ui.form(form, 'Confirmer la perte', 'danger', 'Enregistrer cette perte physique ? Seul le stock de l’ingrédient sélectionné sera déduit, dans la limite du stock non réservé.') }}
+    </section><aside class="context-card">{{ icons.icon('leaf') }}<h2>La bonne matière.</h2><p>Une perte de sauce diminue le stock de sauce. Elle ne consomme pas à nouveau ses composants.</p><p>Les ingrédients réservés ne peuvent pas être déclarés perdus ici. La cuisine doit résoudre la commande concernée.</p></aside></div>
+    <section class="card table-card"><div class="section-heading"><h2>Pertes récentes</h2></div>{% include 'stock/_movements.html.twig' %}</section>
+    {% include 'components/pagination.html.twig' %}
+{% endblock %}

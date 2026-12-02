@@ -1,3 +1,5 @@
 framework:
     mailer:
         dsn: '%env(MAILER_DSN)%'
+        # Invitations must reach the transport after commit, without persisting raw tokens in Messenger.
+        message_bus: false

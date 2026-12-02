@@ -1,0 +1,7 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = dish.name %}
+{% block content %}
+    <a class="back-link" href="{{ path('dish_list') }}">Revenir à la carte</a>{{ ui.header(dish.category|label_fr, dish.name, dish.description|default('')) }}
+    <div class="form-layout"><section class="card"><h2>La recette</h2><p class="preserve-lines">{{ dish.recipe|default('Instructions non renseignées.') }}</p><h3>Ingrédients directs</h3><ul class="detail-list">{% for line in lines %}<li><span>{{ line.name }}</span><strong class="numeric">{{ line.quantity|quantity }} {{ line.unit|label_fr }}</strong></li>{% else %}<li>Aucun ingrédient renseigné.</li>{% endfor %}</ul></section><aside class="card"><h2>Sur la carte</h2>{{ ui.badge(dish.is_active and dish.is_available ? 'available' : 'unavailable', dish.is_active and dish.is_available ? 'Disponible' : 'Indisponible') }}{% if not is_granted('ROLE_CHEF') %}<p class="price-display">{{ dish.selling_price|mad }}</p>{% endif %}{% if is_granted('ROLE_MANAGER') %}<a class="btn btn--secondary" href="{{ path('dish_edit', {id: dish.id}) }}">Modifier le plat</a>{% endif %}</aside></div>
+{% endblock %}

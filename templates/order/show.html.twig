@@ -1,0 +1,25 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Table ' ~ order.table_number %}
+{% block content %}
+    <a class="back-link" href="{{ path('dining_room') }}">Revenir à la salle</a>
+    <div class="page-heading"><div><p class="eyebrow">LE SERVICE À TABLE</p><h1>Table {{ order.table_number }}</h1><p class="page-description reference">{{ order.reference }}</p></div><a class="btn btn--secondary" href="{{ path('bill_show', {id: order.id}) }}">{{ icons.icon('receipt') }} Aperçu de l’addition</a></div>
+    <div data-controller="poll" data-poll-url-value="{{ path('order_fragment', {id: order.id}) }}" data-poll-kind-value="order" data-action="visibilitychange@document->poll#visibility input->poll#dirty change->poll#dirty">
+        <div class="sync-bar"><span data-poll-target="status" role="status" aria-live="polite">Actualisation automatique toutes les 8 secondes</span><a class="btn btn--quiet" href="{{ path('order_show', {id: order.id}) }}" data-action="poll#refresh">{{ icons.icon('refresh') }} Actualiser</a></div>
+        <div class="ordering-layout"><section class="ordering-catalog" data-order-catalog>
+            {% if order.status in ['DRAFT', 'CONFIRMED'] %}
+            {% include 'components/filters.html.twig' with {categories: true} %}
+            <div class="section-heading"><h2>Les plats à la carte</h2><a class="text-link" href="{{ path('order_show', app.request.query.all|merge({id: order.id})) }}">Actualiser la carte</a></div>
+            <div class="order-dish-grid">{% for dish in listing.rows %}<article class="card order-dish"><div class="order-dish__header"><span class="dish-symbol" aria-hidden="true">{{ icons.icon(dish.category == 'DESSERT' ? 'plate' : 'leaf') }}</span><div><span class="eyebrow">{{ dish.category|label_fr }}</span><h3>{{ dish.name }}</h3></div><strong class="numeric">{{ dish.selling_price|mad }}</strong></div><p>{{ dish.description|default('Description non renseignée.') }}</p>
+                {% if dishForms[dish.id] is defined %}{% set f = dishForms[dish.id]|form_view %}{{ form_start(f) }}{{ ui.errors(f) }}<div class="order-dish__fields">{{ form_row(f.quantity) }}{{ form_row(f.notes) }}</div><button class="btn btn--primary btn--full" type="submit" data-submit-target="button" {% if not dish.is_active or not dish.is_available %}disabled aria-describedby="dish-state-{{ dish.id }}"{% endif %}><span class="btn__spinner" aria-hidden="true"></span>Ajouter à la commande</button>{% if not dish.is_active or not dish.is_available %}<p class="unavailable-label" id="dish-state-{{ dish.id }}">{{ dish.is_active ? 'Stock insuffisant' : 'Plat inactif' }}</p>{% endif %}{{ form_end(f) }}
+                {% else %}<div class="unavailable-label">{{ icons.icon('alert') }} {{ dish.is_active ? 'Stock insuffisant' : 'Plat inactif' }}</div>{% endif %}
+            </article>{% else %}<div class="card">{{ ui.empty('Aucun plat trouvé', 'Essayez une autre catégorie ou une autre recherche.', 'book') }}</div>{% endfor %}</div>
+            {% include 'components/pagination.html.twig' %}
+            <div class="section-heading"><h2>Les menus composés</h2></div>
+            <div class="order-menu-grid">{% for menu in catalogMenus %}{% if menuForms[menu.id] is defined %}{% set f = menuForms[menu.id]|form_view %}{% set missingChoice = f.STARTER.vars.choices is empty or f.MAIN_COURSE.vars.choices is empty or f.DESSERT.vars.choices is empty %}<article class="card form-card"><div class="section-heading"><h3>{{ menu.name }}</h3><strong class="numeric">{{ menu.selling_price|mad }}</strong></div><p>{{ menu.description }}</p>{{ ui.form(f, 'Ajouter ce menu à la commande', 'primary', null, missingChoice) }}{% if missingChoice %}<p class="text-danger">Un choix manque dans au moins une catégorie. Actualisez la carte après réapprovisionnement.</p>{% endif %}<small class="subtle-note">Un menu par ajout · le prix fixe comprend les trois choix.</small></article>{% endif %}{% endfor %}</div>
+            <p class="subtle-note">L’ajout est confirmé par le serveur. Les quantités et le prix retenu apparaissent dans la commande après acceptation.</p>
+            {% else %}<div class="card">{{ ui.empty('Commande terminée', 'Cette commande ne peut plus recevoir d’articles.', 'receipt') }}</div>{% endif %}
+        </section><aside class="order-sidebar" aria-label="Résumé de la commande"><div data-poll-region="summary">{% include 'order/_summary.html.twig' %}</div></aside></div>
+    </div>
+{% endblock %}

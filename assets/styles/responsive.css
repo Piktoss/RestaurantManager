@@ -1,0 +1,148 @@
+@media (min-width: 1700px) {
+    .ordering-layout { grid-template-columns: minmax(0, 1fr) 390px; }
+    .order-dish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1380px) {
+    .content { padding: 2rem; }
+    .topbar { padding-inline: 2rem; }
+    .table-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ordering-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 1rem; }
+    .order-dish-grid, .order-menu-grid { grid-template-columns: minmax(0, 1fr); }
+    .stat-card { padding: 1.25rem; }
+    .stat-card > div > .icon { display: none; }
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pricing-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kitchen-board { gap: .75rem; }
+    .kitchen-column { padding: .75rem; }
+    .kitchen-ticket { padding: 1rem; }
+    .kitchen-ticket h3 { font-size: 1.125rem; }
+    .team-layout { grid-template-columns: minmax(0, 1fr); }
+    .team-layout .form-card { position: static; }
+}
+@media (max-width: 1100px) {
+    .content { padding: 1.5rem; }
+    .topbar { padding-inline: 1.5rem; }
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashboard-columns, .form-layout, .editor-grid { grid-template-columns: minmax(0, 1fr); }
+    .context-card { max-width: none; }
+    .auth-brand { padding-inline: 2.5rem; }
+    .collection-row { flex-wrap: wrap; }
+    .collection-remove { margin-top: 0; margin-bottom: .75rem; }
+}
+@media (max-width: 1023px) {
+    .application, .application.sidebar-collapsed { --sidebar-width: 260px; }
+    .sidebar, .sidebar-collapsed .sidebar { transform: translateX(-100%); width: 280px; padding: 1.75rem 1rem 1rem; }
+    .sidebar.is-open { transform: translateX(0); }
+    .sidebar-close { display: inline-flex; position: absolute; right: .5rem; top: .5rem; color: white; }
+    .app-main { margin-left: 0; }
+    .sidebar-collapsed .brand > span, .sidebar-collapsed .sidebar__intro, .sidebar-collapsed .nav-group, .sidebar-collapsed .sidebar__footer { display: revert; }
+    .sidebar-collapsed .brand { justify-content: flex-start; padding: 0 .5rem; }
+    .sidebar-collapsed .sidebar__nav { margin-top: 0; }
+    .sidebar-collapsed .nav-link { justify-content: flex-start; padding: .7rem .875rem; }
+    .sidebar-collapsed .nav-link > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+    body:has(.sidebar.is-open) { overflow: hidden; }
+    .topbar { min-height: 76px; }
+    .dish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .form-layout, .editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashboard-columns { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .auth-layout { grid-template-columns: 40% 1fr; }
+    .auth-brand { padding-inline: 2rem; }
+    .auth-brand__story h2 { font-size: 2.5rem; }
+    .auth-panel { padding-inline: 2.5rem; }
+}
+@media (max-width: 800px) {
+    .dish-grid, .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-layout, .editor-grid, .dashboard-columns { grid-template-columns: minmax(0, 1fr); }
+    .auth-layout { grid-template-columns: minmax(0, 1fr); }
+    .auth-brand { display: none; }
+    .auth-panel { min-height: 100dvh; padding: 2rem 1.5rem; }
+    .auth-mobile-brand { display: block; color: var(--primary); font: 2.25rem Georgia, serif; text-align: center; }
+    .auth-mobile-brand span { display: block; font: .625rem var(--font-body); letter-spacing: .18em; margin-top: .6rem; }
+    .auth-card { padding-top: 2.5rem; }
+    .table-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .dining-table { padding: 1rem; }
+    .kitchen-board { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .kitchen-column__tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .kitchen-column { min-height: 0; }
+    .ordering-layout { grid-template-columns: minmax(0, 1fr); }
+    .order-sidebar { position: static; }
+    .order-dish-grid, .order-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ordering-catalog { order: 2; }
+    .order-sidebar { order: 1; }
+    .order-summary__items { max-height: 460px; overflow-y: auto; overscroll-behavior: contain; }
+    .rule-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    .inventory-actions { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 600px) {
+    .content { padding: 1.25rem 1rem; }
+    .topbar { padding-inline: .75rem; gap: .5rem; }
+    .topbar__left { gap: .25rem; }
+    .breadcrumb { font-size: .8125rem; }
+    .breadcrumb > span { margin: 0 .3rem; }
+    .account-menu__name { display: none; }
+    .account-menu summary > .icon { width: 16px; }
+    .account-menu__panel { max-width: calc(100vw - 32px); }
+    .page-heading { flex-direction: column; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    .page-heading .button-group { width: 100%; }
+    .page-heading .button-group .btn { flex: 1; }
+    .date-label { padding: .4rem .65rem; }
+    .welcome-panel { padding: 1.5rem; }
+    .welcome-panel h2 { font-size: 1.5rem; }
+    .welcome-mark { display: none; }
+    .stat-grid { gap: .75rem; }
+    .stat-card { padding: 1rem; }
+    .stat-card > strong { font-size: 1.75rem; }
+    .stat-card span, .stat-card > small { font-size: .75rem; }
+    .card { padding: 1.25rem; }
+    .table-card { padding: 0; }
+    .section-heading { align-items: flex-start; }
+    .section-heading > span { font-size: .8125rem; }
+    .table-card > .section-heading { padding: 1.25rem 1.25rem 0; }
+    .activity-list li { gap: .65rem; flex-wrap: wrap; }
+    .activity-list .numeric { font-size: .75rem; }
+    .activity-icon { width: 32px; height: 32px; }
+    .filters { gap: .5rem; }
+    .search-field { min-width: 100%; max-width: none; }
+    .filters select { flex: 1; min-width: 0; }
+    .filters .text-link { margin-inline: .5rem; }
+    .dish-grid, .menu-grid, .order-dish-grid, .order-menu-grid, .rule-grid, .pricing-actions { grid-template-columns: minmax(0, 1fr); }
+    .dish-card__art { height: 85px; }
+    .rule-grid { gap: 1rem; }
+    .form-grid { grid-template-columns: 1fr; gap: 0; }
+    .collection { padding: .75rem; }
+    .collection-row > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .collection-row { border-bottom: 1px solid var(--border); margin-bottom: .75rem; }
+    .collection .field { margin-bottom: .75rem; }
+    .pricing-stats { gap: 1rem 1.25rem; }
+    .pricing-stats > span { flex: 1 0 40%; }
+    .table-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .dining-table { padding: .875rem; }
+    .dining-table__top .badge { font-size: .6875rem; padding-inline: .35rem; }
+    .dining-table__top .eyebrow { font-size: .625rem; }
+    .dining-table .btn { padding-inline: .5rem; font-size: .8125rem; }
+    .room-legend { flex-wrap: wrap; gap: .5rem; }
+    .room-legend small { width: 100%; margin: .25rem 0 0; }
+    .order-summary__items { max-height: 360px; }
+    .kitchen-column__tickets { grid-template-columns: minmax(0, 1fr); }
+    .kitchen-ticket h3 { font-size: 1.25rem; }
+    .sync-bar { align-items: center; font-size: .75rem; gap: .5rem; }
+    .sync-bar .btn { padding-inline: .5rem; font-size: .8125rem; flex-shrink: 0; }
+    .receipt { padding: 1.5rem 1rem; }
+    .receipt__table { font-size: .8125rem; }
+    .receipt__table th, .receipt__table td { padding: .75rem .4rem; }
+    .receipt__total strong { font-size: 1.4rem; }
+    .receipt__details > div { align-items: flex-start; }
+    .receipt__details .reference { font-size: .75rem; }
+    .content-footer { flex-direction: column; gap: .5rem; font-size: .6875rem; }
+    .confirm-dialog { padding: 1.5rem; }
+    .pagination { font-size: .8125rem; flex-wrap: wrap; }
+    .tabs { gap: 1rem; }
+    .auth-card h1 { font-size: 1.625rem; }
+    .auth-card .form-grid { grid-template-columns: 1fr 1fr; gap: .75rem; }
+}
+@media (max-width: 360px) {
+    .table-grid, .stat-grid { grid-template-columns: minmax(0, 1fr); }
+    .account-menu summary > .icon { display: none; }
+    .auth-card .form-grid { grid-template-columns: 1fr; gap: 0; }
+}

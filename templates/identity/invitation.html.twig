@@ -1,0 +1,19 @@
+{% extends 'layouts/auth.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% set page_title = 'Rejoindre l’équipe' %}
+{% block auth_content %}
+    <div data-controller="invitation" data-invitation-preview-value="{{ path('auth_invitation_preview') }}" data-invitation-accept-value="{{ path('auth_invitation_accept') }}" data-invitation-csrf-value="{{ csrfToken }}">
+        <p class="eyebrow">VOTRE PLACE CHEZ MAISON</p><h1>Bienvenue dans l’équipe.</h1><p class="auth-description">Activez votre compte pour rejoindre le service.</p>
+        <div class="alert" data-invitation-target="feedback" role="status" tabindex="-1">Vérification de votre invitation…</div>
+        <noscript><div class="alert alert--warning">Activez JavaScript pour ouvrir ce lien privé, ou contactez votre responsable.</div></noscript>
+        <form method="post" action="{{ path('auth_invitation_accept') }}" data-invitation-target="form" data-action="submit->invitation#submit" data-turbo="false" hidden>
+            <div class="field"><label for="invited-email">Adresse e-mail invitée</label><input id="invited-email" type="email" readonly data-invitation-target="email"></div>
+            <div class="field"><label for="invited-role">Votre rôle</label><input id="invited-role" readonly data-invitation-target="role"></div>
+            <div class="form-grid"><div class="field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" required maxlength="255" autocomplete="given-name"><span id="firstName-error" class="field-errors"></span></div><div class="field"><label for="lastName">Nom</label><input id="lastName" name="lastName" required maxlength="255" autocomplete="family-name"><span id="lastName-error" class="field-errors"></span></div></div>
+            <div class="field" data-controller="password"><label for="password">Mot de passe</label><div class="password-field"><input id="password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="password-help" data-password-target="input"><button class="icon-button" type="button" aria-label="Afficher le mot de passe" aria-pressed="false" data-password-target="toggle" data-action="password#toggle">{{ icons.icon('eye') }}</button></div><small id="password-help">Entre 12 et 128 caractères.</small><span id="password-error" class="field-errors"></span></div>
+            <div class="field"><label for="passwordConfirmation">Confirmer le mot de passe</label><input id="passwordConfirmation" type="password" name="passwordConfirmation" required minlength="12" maxlength="128" autocomplete="new-password"><span id="passwordConfirmation-error" class="field-errors"></span></div>
+            <button class="btn btn--primary btn--full" type="submit" data-invitation-target="button">Activer mon compte</button>
+        </form>
+        <a class="text-link auth-back" href="{{ path('auth_login') }}">Retour à la connexion</a>
+    </div>
+{% endblock %}

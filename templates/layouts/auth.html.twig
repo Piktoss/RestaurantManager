@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% block body_attributes %}class="auth-page" data-turbo="false"{% endblock %}
+{% block body %}
+    <main class="auth-layout">
+        <section class="auth-brand" aria-label="Maison, l’art du service"><a href="{{ path('auth_login') }}" class="brand"><img src="{{ asset('images/maison.svg') }}" width="44" height="44" alt=""><span>maison<span class="brand__caption">L’ART DU SERVICE</span></span></a><div class="auth-brand__story"><span class="eyebrow">PENSÉ POUR VOTRE MAISON</span><h1>Le goût du détail.<br>La maîtrise<br>du service.</h1><p>De la cuisine à la salle, chaque geste trouve sa place.</p><svg class="auth-illustration" viewBox="0 0 400 160" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><ellipse cx="200" cy="92" rx="145" ry="48"/><ellipse cx="200" cy="92" rx="115" ry="34"/><path d="M83 91c20 20 85 30 142 20 M282 17c-36 21-61 49-75 77 M251 34c-13-28 25-30 31-17-9 14-19 16-31 17 M227 57c-24-20 5-34 18-23 0 13-4 20-18 23 M212 79c-23-11-7-29 6-25 6 10 7 18-6 25 M32 56v62 M25 50v23h14V50 M365 50v68 M365 50c-17 14-17 31 0 33"/></svg></div><p class="auth-brand__footer">L’essentiel pour un service d’exception.</p></section>
+        <section class="auth-panel"><div class="auth-mobile-brand">maison<span>L’ART DU SERVICE</span></div><div class="auth-card">{% block auth_content %}{% endblock %}</div><p class="auth-footer">{{ icons.icon('lock') }} Un espace réservé à votre équipe.</p></section>
+    </main>
+{% endblock %}

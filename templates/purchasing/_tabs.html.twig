@@ -1,0 +1,3 @@
+<nav class="tabs" aria-label="Approvisionnement">
+    {% for route, label in {purchase_list: 'Achats', supplier_list: 'Fournisseurs', product_list: 'Produits'} %}{% set active = app.request.attributes.get('_route') starts with (route|split('_')|first ~ '_') %}<a href="{{ path(route) }}" class="{{ active ? 'is-active' : '' }}" {% if active %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>

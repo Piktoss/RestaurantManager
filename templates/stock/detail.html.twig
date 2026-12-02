@@ -1,0 +1,11 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = ingredient.name %}
+{% block content %}
+    <a class="back-link" href="{{ path('stock_list') }}">Revenir aux stocks</a>
+    <div class="page-heading"><div><p class="eyebrow">{{ ingredient.type|label_fr }} · {{ ingredient.unit|label_fr }}</p><h1>{{ ingredient.name }}</h1></div><a class="btn btn--secondary" href="{{ path('waste_index', {ingredient: ingredient.id}) }}">Déclarer une perte</a></div>
+    <div class="stat-grid"><div class="stat-card"><span>Stock physique</span><strong>{{ ingredient.stock_quantity|quantity }}</strong><small>{{ ingredient.unit|label_fr }}</small></div><div class="stat-card"><span>Réservé aux commandes</span><strong>{{ ingredient.reserved_quantity|quantity }}</strong><small>{{ ingredient.unit|label_fr }}</small></div><div class="stat-card"><span>Disponible</span><strong>{{ ingredient.available_quantity|quantity }}</strong><small>{{ ingredient.unit|label_fr }}</small></div><div class="stat-card"><span>Seuil d’alerte</span><strong>{{ ingredient.minimum_stock|quantity }}</strong><small>{{ ingredient.unit|label_fr }}</small></div></div>
+    {% if ingredient.type == 'PREPARED' %}<section class="card recipe-read"><div class="section-heading"><h2>Recette de préparation</h2><span>Rendement standard : {{ ingredient.yield_quantity|quantity }} {{ ingredient.unit|label_fr }}</span></div><p class="preserve-lines">{{ ingredient.recipe }}</p><ul class="detail-list">{% for line in components %}<li><span>{{ line.name }}</span><strong>{{ line.quantity|quantity }} {{ line.unit|label_fr }}</strong></li>{% endfor %}</ul></section>{% endif %}
+    <section class="card table-card"><div class="section-heading"><h2>Les mouvements</h2></div>{% include 'stock/_movements.html.twig' %}</section>
+    {% include 'components/pagination.html.twig' %}
+{% endblock %}

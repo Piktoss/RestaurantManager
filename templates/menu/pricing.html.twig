@@ -1,0 +1,11 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Tarification' %}
+{% block content %}
+    {{ ui.header('L’ÉQUILIBRE DE VOTRE CARTE', 'Tarification', 'Les coûts évoluent. Vos prix changent uniquement après votre approbation.') }}
+    <div class="rule-grid">{% for category, form in ruleForms %}<section class="card form-card"><h2>{{ category|label_fr }}</h2>{{ ui.form(form, 'Enregistrer la cible', 'secondary') }}</section>{% endfor %}</div>
+    <p class="subtle-note">La marge affichée est une marge brute sur coût matière, pas un bénéfice net. Une valorisation inconnue reste explicitement inconnue.</p>
+    {% include 'components/filters.html.twig' with {categories: true} %}
+    <div class="pricing-list">{% for dish in listing.rows %}<section class="card pricing-card"><div><span class="eyebrow">{{ dish.category|label_fr }}</span><h2>{{ dish.name }}</h2><div class="pricing-stats"><span>Coût estimé<strong>{{ pricing[dish.id].cost|mad }}</strong></span><span>Suggestion<strong>{{ pricing[dish.id].suggestion|mad }}</strong></span><span>Prix approuvé<strong>{{ dish.selling_price|mad }}</strong></span><span>Marge brute<strong>{{ pricing[dish.id].margin is not null ? pricing[dish.id].margin|quantity ~ ' %' : 'Indéfinie' }}</strong></span></div></div><div class="pricing-actions"><div>{{ ui.form(dishForms[dish.id].mode, 'Changer le mode', 'secondary') }}</div><div>{{ ui.form(dishForms[dish.id].manual, 'Appliquer le prix manuel', 'secondary', 'Appliquer ce prix aux prochaines commandes ? Le mode passera en manuel.') }}</div>{% if dish.pricing_mode == 'AUTOMATIC' and pricing[dish.id].suggestion is not null %}<div>{{ ui.form(dishForms[dish.id].apply, 'Approuver la suggestion', 'primary', 'Approuver le prix suggéré à partir des coûts actuels ? Les commandes déjà acceptées restent inchangées.') }}</div>{% endif %}</div></section>{% else %}<div class="card">{{ ui.empty('Aucun plat trouvé', 'Ajoutez des recettes ou ajustez votre recherche.', 'sliders') }}</div>{% endfor %}</div>
+    {% include 'components/pagination.html.twig' %}
+{% endblock %}

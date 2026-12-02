@@ -1,0 +1,7 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = dish.name %}
+{% block content %}
+    <a class="back-link" href="{{ path('dish_list') }}">Revenir à la carte</a>{{ ui.header('LA CARTE', dish.name, 'Informations, recette et activation : chaque modification reste explicite.') }}
+    <div class="editor-grid"><section class="card form-card"><h2>Informations du plat</h2>{{ ui.form(metadata) }}</section><section class="card form-card"><h2>Recette par portion</h2>{{ ui.form(recipeForm, 'Enregistrer la recette') }}</section><section class="card form-card"><h2>Présence sur la carte</h2><p>La disponibilité dépend du stock ; elle est calculée automatiquement.</p><p>{{ ui.badge(dish.is_available ? 'available' : 'unavailable', dish.is_available ? 'Disponible en stock' : 'Stock insuffisant') }}</p>{{ ui.form(activation, 'Mettre à jour l’activation') }}</section><section class="card"><h2>Prix approuvé</h2><p class="price-display">{{ dish.selling_price|mad }}</p><p>{{ dish.pricing_mode|label_fr }} · Le prix des commandes déjà acceptées est conservé.</p><a class="btn btn--secondary" href="{{ path('pricing_list', {q: dish.name}) }}">Gérer la tarification</a></section></div>
+{% endblock %}

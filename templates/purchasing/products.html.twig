@@ -1,0 +1,10 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Produits achetés' %}
+{% block content %}
+    <div class="page-heading"><div><p class="eyebrow">DE BONS PRODUITS, BIEN RÉFÉRENCÉS</p><h1>Produits achetés</h1><p class="page-description">Conditionnements et ingrédients bruts, sans dépendance à un service externe.</p></div><a class="btn btn--primary" href="{{ path('product_new') }}">{{ icons.icon('plus') }} Nouveau produit</a></div>
+    {% include 'purchasing/_tabs.html.twig' %}
+    <div class="alert alert--info">Un statut « Allergènes inconnus » ne signifie jamais « sans allergènes ». Vérifiez les informations du fournisseur.</div>
+    <div class="card table-card">{% if products %}<div class="table-scroll" role="region" aria-label="Produits achetés" tabindex="0"><table><thead><tr><th scope="col">Produit</th><th scope="col">Ingrédient</th><th scope="col" class="numeric">Quantité / colis</th><th scope="col">Code-barres</th><th scope="col">Allergènes</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>{% for product in products %}<tr><th scope="row"><a class="row-title" href="{{ path('product_edit', {id: product.id}) }}">{{ product.name }}</a><small>{{ product.brand|default('Marque non renseignée') }}</small></th><td>{{ product.ingredient_name }}</td><td class="numeric">{{ product.package_quantity|quantity }} {{ product.unit|label_fr }}</td><td>{{ product.barcode|default('Non renseigné') }}</td><td>{{ ui.badge(product.allergen_status) }}{% if product.allergen_status == 'KNOWN' %}<small>{{ product.allergens|default('[]') }}{% if product.traces %} · Traces : {{ product.traces }}{% endif %}</small>{% endif %}</td><td><a class="text-link" href="{{ path('product_edit', {id: product.id}) }}">Modifier</a></td></tr>{% endfor %}</tbody></table></div>{% else %}{{ ui.empty('Aucun produit', 'Référencez un produit et son conditionnement pour l’acheter.', 'box') }}{% endif %}</div>
+{% endblock %}

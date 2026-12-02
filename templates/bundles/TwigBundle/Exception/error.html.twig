@@ -1,0 +1,4 @@
+{% extends 'layouts/error.html.twig' %}
+{% set error_code = status_code|default(500) %}
+{% set error_title = 'Une action à vérifier' %}
+{% set error_description = 'Cette demande n’a pas pu être traitée. Revenez à l’application et vérifiez les informations avant de réessayer.' %}

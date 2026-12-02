@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex">
+        <meta name="referrer" content="no-referrer">
+        <title>{{ error_title }} · Maison</title>
+        <link rel="icon" href="{{ asset('images/maison.svg') }}" type="image/svg+xml">
+        <link rel="stylesheet" href="{{ asset('styles/error.css') }}">
+    </head>
+    <body>
+        <main class="error-page">
+            <a class="error-brand" href="/">maison<span>L’ART DU SERVICE</span></a>
+            <div class="error-card"><span class="error-code">{{ error_code }}</span><p class="error-eyebrow">UNE PAUSE DANS LE SERVICE</p><h1>{{ error_title }}</h1><p>{{ error_description }}</p><div class="error-actions"><a class="error-button" href="/">Revenir à l’application</a><a class="error-link" href="/auth/login">Se connecter</a></div></div>
+            <p class="error-footer">Le soin du détail, même dans les imprévus.</p>
+        </main>
+    </body>
+</html>

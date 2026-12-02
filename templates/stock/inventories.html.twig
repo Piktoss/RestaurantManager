@@ -1,0 +1,9 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Inventaires' %}
+{% block content %}
+    {{ ui.header('UN STOCK EN TOUTE CONFIANCE', 'Inventaires', 'Un instantané, un comptage physique, une validation explicite.') }}
+    <div class="form-layout"><section class="card form-card"><h2>Ouvrir un comptage</h2><p>Sélectionnez les ingrédients concernés. Comptez pendant une période sans mouvements de stock.</p><div class="choice-scroll">{{ ui.form(form, 'Démarrer le comptage') }}</div></section><aside class="context-card">{{ icons.icon('clipboard') }}<h2>Compter, sans ambiguïté.</h2><p>Un champ vide signifie « non compté ». Saisissez 0 lorsque le stock physique est nul.</p><p>Si un mouvement intervient après l’instantané, un nouveau comptage sera nécessaire.</p></aside></div>
+    <section class="card table-card"><div class="section-heading"><h2>Historique des inventaires</h2></div>{% if inventories %}<div class="table-scroll"><table><thead><tr><th scope="col">Référence</th><th scope="col">Ouverture</th><th scope="col">Responsable</th><th scope="col">Statut</th><th scope="col"><span class="sr-only">Consulter</span></th></tr></thead><tbody>{% for row in inventories %}<tr><th scope="row"><a class="row-title reference" href="{{ path('inventory_detail', {id: row.id}) }}">{{ row.reference }}</a></th><td>{{ row.created_at|date('d/m/Y H:i', 'Africa/Casablanca') }}</td><td>{{ row.first_name }} {{ row.last_name }}</td><td>{{ ui.badge(row.status) }}</td><td><a class="text-link" href="{{ path('inventory_detail', {id: row.id}) }}">Consulter</a></td></tr>{% endfor %}</tbody></table></div>{% else %}{{ ui.empty('Aucun inventaire', 'Le premier comptage de la maison apparaîtra ici.', 'clipboard') }}{% endif %}</section>
+{% endblock %}

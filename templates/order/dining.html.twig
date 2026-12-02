@@ -1,0 +1,15 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Salle & tables' %}
+{% block content %}
+    <div class="page-heading"><div><p class="eyebrow">L’ART DE RECEVOIR</p><h1>La salle</h1><p class="page-description">Ouvrez une table ou retrouvez son service en cours.</p></div><a class="btn btn--secondary" href="{{ path('order_list') }}">Voir les commandes</a></div>
+    <div class="room-legend"><span>{{ ui.badge('available', 'Libre') }}</span><span>{{ ui.badge('preparing', 'En service') }}</span><span>{{ ui.badge('inactive', 'Inactive') }}</span><small>{{ tables|length }} tables enregistrées</small></div>
+    <div class="table-grid">{% for table in tables %}<article class="dining-table {{ table.order_id ? 'dining-table--occupied' : '' }} {{ not table.is_active ? 'dining-table--inactive' : '' }}">
+        <div class="dining-table__top"><span class="eyebrow">TABLE</span>{{ ui.badge(table.order_id ? 'preparing' : (table.is_active ? 'available' : 'inactive'), table.order_id ? 'En service' : (table.is_active ? 'Libre' : 'Inactive')) }}</div>
+        <div class="dining-table__number">{{ '%02d'|format(table.number) }}</div><p>{{ icons.icon('users') }} {{ table.capacity }} couverts</p>
+        {% if table.order_id %}<a class="btn btn--primary btn--full" href="{{ path('order_show', {id: table.order_id}) }}">Reprendre la commande</a>
+        {% elseif openForms[table.id] is defined %}{{ ui.form(openForms[table.id], 'Ouvrir la table', 'secondary') }}
+        {% else %}<span class="subtle-note">Table indisponible</span>{% endif %}
+    </article>{% else %}<div class="card">{{ ui.empty('Aucune table enregistrée', 'Demandez au responsable de vérifier la configuration de la salle.', 'grid') }}</div>{% endfor %}</div>
+{% endblock %}

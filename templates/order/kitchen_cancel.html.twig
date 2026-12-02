@@ -1,0 +1,8 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Annulation en cuisine' %}
+{% block content %}
+    <a class="back-link" href="{{ path('kitchen_board') }}">Revenir au passe</a>{{ ui.header('DÉCISION DE LA CUISINE', kind == 'menu' ? 'Annuler le menu entier' : 'Annuler un article', 'Précisez si les ingrédients ont déjà été utilisés. Une perte consomme la totalité des quantités réservées concernées.') }}
+    <div class="form-layout"><section class="card form-card"><ul class="detail-list">{% for item in items %}<li><strong>{{ item.quantity }} × {{ item.name }}</strong>{{ ui.badge(item.status) }}</li>{% endfor %}</ul>{{ ui.form(form, 'Confirmer l’annulation', 'danger', 'Confirmer cette annulation et les décisions d’utilisation des ingrédients ? Les pertes seront enregistrées et les réservations libérées.') }}</section><aside class="context-card">{{ icons.icon('alert') }}<h2>Une décision explicite.</h2><p>Ingrédients utilisés : enregistrer une perte physique. Ingrédients non utilisés : libérer la réservation.</p><p>Un menu dont un élément est déjà servi doit être terminé. Les remboursements partiels ne sont pas disponibles.</p></aside></div>
+{% endblock %}

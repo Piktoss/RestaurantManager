@@ -1,0 +1,14 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Détail de l’achat' %}
+{% block content %}
+    <a class="back-link" href="{{ path('purchase_list') }}">Revenir aux achats</a>
+    <div class="page-heading"><div><p class="eyebrow">ACHAT</p><h1>{{ purchase.supplier_name }}</h1><p class="page-description reference">{{ purchase.reference }} · {{ purchase.created_at|date('d/m/Y', 'Africa/Casablanca') }}</p></div>{{ ui.badge(purchase.status) }}</div>
+    <div class="form-layout"><section class="card table-card"><div class="section-heading"><h2>Produits commandés</h2></div><div class="table-scroll"><table><thead><tr><th scope="col">Produit</th><th scope="col" class="numeric">Colis</th><th scope="col" class="numeric">Quantité / colis</th><th scope="col" class="numeric">Prix / colis</th></tr></thead><tbody>{% for line in lines %}<tr><th scope="row">{{ line.name }}</th><td class="numeric">{{ line.quantity|quantity }}</td><td class="numeric">{{ line.package_quantity_snapshot|quantity }} {{ line.unit|label_fr }}</td><td class="numeric">{{ line.unit_price|mad }}</td></tr>{% endfor %}</tbody></table></div><div class="purchase-total"><span>Total de l’achat</span><strong>{{ total|mad }}</strong></div></section>
+    <aside class="card"><h2>Suivi de l’achat</h2>{% for form in buttons %}{% set f = form|form_view %}{{ ui.errors(f) }}{% endfor %}
+        {% if purchase.status == 'DRAFT' %}<p>Vérifiez les lignes avant de confirmer la commande. Le conditionnement sera figé à cette étape.</p>{{ ui.form(buttons.order, 'Confirmer la commande', 'primary', 'Confirmer cet achat et figer les conditionnements ? Aucun stock ne sera ajouté avant réception.') }}{{ ui.form(buttons.cancel, 'Annuler l’achat', 'quiet', 'Annuler cet achat non réceptionné ?') }}
+        {% elseif purchase.status == 'ORDERED' %}<p>Enregistrez la réception lorsque tous les produits sont arrivés. La réception est complète et définitive.</p>{{ ui.form(buttons.receive, 'Réceptionner l’achat', 'primary', 'Confirmer la réception complète de cet achat ? Les stocks et leur valorisation seront mis à jour une seule fois.') }}{{ ui.form(buttons.cancel, 'Annuler l’achat', 'quiet', 'Annuler cet achat non réceptionné ?') }}
+        {% elseif purchase.status == 'RECEIVED' %}<div class="alert alert--success">Réceptionné le {{ purchase.received_at|date('d/m/Y à H:i', 'Africa/Casablanca') }}. Les produits sont entrés en stock.</div><p>Les lignes réceptionnées sont définitives.</p>{% else %}<p>Cet achat a été annulé. Aucun stock n’a été ajouté.</p>{% endif %}
+    </aside></div>
+    {% if editForm %}<section class="card form-card"><h2>Modifier le brouillon</h2>{{ ui.form(editForm, 'Enregistrer les lignes', 'secondary') }}</section>{% endif %}
+{% endblock %}

@@ -1,4 +1,4 @@
-# Persistence and fixture decisions
+# Persistence, fixture and identity decisions
 
 The Mermaid diagram defines 22 domain tables. The Auth module owns users and invitations. Its `app_user` table avoids the PostgreSQL keyword `USER`. Symfony Messenger manages its own transport table.
 
@@ -28,7 +28,7 @@ The diagram allows each movement source to be null independently. It leaves sour
 
 ## Invariants for later services
 
-- Validate actor roles and invitation eligibility, match acceptance to the invited email and role, and consume the token atomically.
+- Implemented in Plan 03: validate actor roles and invitation eligibility, match acceptance to the invited email and role, and consume the token atomically.
 - Require prepared parents for component recipes and reject indirect cycles. Enforce actual component use and yield when recording production.
 - Validate minimum child counts when completing an aggregate, including purchase lines, menu selections, order ingredient snapshots and production movements. Check that selected dishes belong to the purchased menu and its order.
 - Lock ingredient rows in a consistent order, revalidate stock and reserve, release or consume quantities in a single transaction. Link movements to their actual ingredients and sources, and prevent repeated consumption or receipt.
@@ -68,6 +68,50 @@ Database triggers calculate availability for one portion using only direct recip
   rollback. Reproducibility compares every domain column across all 22 tables,
   replacing generated keys with related-row fingerprints and excluding password
   hashes. See [the fixture report](../FIXTURES.md) for counts and results.
+
+## Plan 03 identity backend
+
+- The existing Auth entities, enum values, columns, relationships and historical
+  migration remain authoritative. User now implements Symfony's security and
+  password interfaces; its obsolete fixture-only password adapter is removed.
+- Authentication uses the standard stateful form-login firewall, Doctrine email
+  provider, CSRF-protected POST login/logout, session ID migration and login
+  throttling. There are no application pages or public registration routes.
+- Email identity trims and lowercases the full ASCII address for every supported
+  lookup/write. Existing exact uniqueness protects canonical application writes
+  under concurrency; external SQL/imports must preserve this policy. No schema
+  change was needed. See INSTALL.md's read-only predeployment audit.
+- The same active-manager policy is used by the employee-management voter and
+  services. Actors are freshly loaded under locks. Deactivation preserves user
+  identity and cannot remove the last active manager. Chef and waiter privileges
+  are independent; the remaining business permission matrix is a future contract.
+- Session equality explicitly includes active state, role, identity and password
+  changes because the installed default refresh comparison omits isActive.
+  Serialized sessions carry a password-change fingerprint rather than its hash.
+- Invitations use 32 random bytes and store only SHA-256 digests, with a fixed
+  48-hour lifetime. PostgreSQL advisory email locks serialize create/resend and
+  acceptance; invitation rows are locked and refreshed for acceptance/revocation.
+  User creation and token consumption commit or roll back together.
+- Invitation delivery is synchronous after commit, outside locks, using Symfony
+  Mailer and trusted DEFAULT_URI. A failed send retains an auditable pending
+  invitation and returns a controlled failure. No outbox or Messenger email
+  queue persists the raw token. Links carry tokens in fragments for a future
+  interface to POST; GET has no activation side effect.
+- New staff/bootstrap passwords require 12–128 characters and confirmation.
+  Existing local demonstration passwords are unchanged. Identity responses are
+  private, suppress referrers and disable profiler collection of request/mail
+  secrets. Serializer exclusions also prevent entity hashes and input passwords
+  from being serialized, including through nested invitation/user references.
+  Production session cookies require HTTPS.
+- Bootstrap is explicitly first-manager-only, blocks even inactive existing
+  managers, hashes a hidden interactive password and never promotes existing
+  staff. Bootstrap and manager deactivation share a PostgreSQL lifecycle lock.
+- Rate limiting uses Symfony RateLimiter and Lock with the existing filesystem
+  cache and flock defaults. Multiple application hosts need shared storage/locks.
+- PostgreSQL tests use a separate guarded disposable database and committed
+  multi-process concurrency checks. The complete report, HTTP contracts, exact
+  commands, validation counts and deployment boundaries are in
+  [IDENTITY.md](../IDENTITY.md). No Plan 04 or application UI work was started.
 
 ## Plan 04 exact arithmetic
 
@@ -171,3 +215,52 @@ Database triggers calculate availability for one portion using only direct recip
   Africa/Casablanca local midnights and UTC half-open intervals. Waste is separate
   by movement date. Report queries, application interfaces, OFF integration and
   Plan 05 remain outside this implementation.
+
+## Plan 05 application interfaces
+
+- Maison is a French, light-only presentation identity, not a domain entity.
+  The existing AssetMapper pipeline owns local CSS, outline icons, Stimulus and
+  Turbo. No Tailwind/EasyAdmin/SPA pipeline, animation dependency, external font
+  request or deployment was added.
+- Thin feature controllers submit Symfony forms to the existing business
+  services. Catalog metadata, recipes, activation and pricing use separate forms
+  matching existing atomic use cases. No controller persists entities or changes
+  physical/reserved stock directly. Exact decimal form transport and presentation
+  reuse Decimal; open-order totals reuse BillLine/BillMath, current costing uses
+  FoodCostCalculator/PricingCalculator, finalized bills use BillCalculator.
+- Focused scalar read repositories join list data and batch costing inputs.
+  Manager-only calculations are assembled only on authorized manager routes.
+  Operational/kitchen projections omit financial fields; chef templates also
+  omit commercial prices. Queries, rules and entity mutation never live in Twig.
+- Browser authentication explicitly negotiates text/html; existing clients
+  requesting JSON or omitting Accept retain the Plan 03 responses. Authentication
+  always returns to the fixed internal role landing. No arbitrary return URL,
+  public registration, remember-me or unsupported password reset was introduced.
+- Invitation links remain fragment-based. The local Stimulus controller removes
+  the fragment, keeps the token in memory and uses CSRF-protected, rate-limited
+  POSTs for a safe identity preview and acceptance. Preview does not consume the
+  token. Identity responses remain private/no-store/no-referrer and unprofiled.
+  HTML receives a per-request CSP script nonce; JSON keeps its restrictive CSP.
+  The import-map CDN polyfill is disabled; supported modern browsers use local
+  modules, including on invitation pages. CSS uses a local stylesheet link rather
+  than a CSS module import, avoiding AssetMapper's data: JavaScript placeholder
+  under the strict identity CSP. French locale is configured in translation.yaml.
+- One eight-second read-only polling controller serves kitchen and order
+  fragments. It checks a response marker before inserting HTML, reconciles keys
+  only after successful reads, stops while hidden/unmounted, avoids overlap and
+  pauses for forms, focused tickets and confirmation dialogs. There is no
+  optimistic inventory update, offline mutation queue or real-time infrastructure.
+- Native successful POSTs redirect in 303. Form validation preserves non-sensitive
+  values and maps known failures to French errors with 400/409/422/503 semantics.
+  Unexpected failures retain Symfony's error handling. Production Twig error
+  pages have no database-backed navigation or script requirement.
+- The existing order service cannot compare an expected displayed price under
+  its lock. The UI shows the actual accepted snapshot; an atomic stale-price
+  rejection remains a documented backend capability gap. A future expected-price
+  argument could address it without inventing checks in controllers or JavaScript.
+  Existing production idempotency and inventory timestamp limits also remain.
+- The owner explicitly retained database initialization and workflow verification.
+  No migrations, fixtures, model edits or automated tests were made in this phase.
+  Syntax/container/template/asset checks and public-page HTTP/visual diagnostics
+  are documented separately from unverified business journeys in
+  [MANUAL-TESTING.md](MANUAL-TESTING.md). Stop after Plan 05 for owner validation.

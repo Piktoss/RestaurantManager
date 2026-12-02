@@ -1,0 +1,7 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Action à vérifier' %}
+{% block content %}
+    {{ ui.header('LE SERVICE A ÉVOLUÉ', 'Vérifiez la commande', 'L’opération n’a pas été confirmée. Consultez son état actuel avant de réessayer.') }}
+    <section class="card narrow-card">{{ ui.errors(form|form_view) }}<a class="btn btn--primary" href="{{ path('order_show', {id: orderId}) }}">Revenir à la commande actualisée</a></section>
+{% endblock %}

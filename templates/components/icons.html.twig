@@ -1,0 +1,33 @@
+{% macro icon(name, class = '') %}
+    {% set paths = {
+        home: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z',
+        grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+        book: 'M12 7c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V5c-3-1-7-1-10 2Z M12 7v15',
+        chef: 'M6 13a5 5 0 1 1 3-9 5 5 0 0 1 6 0 5 5 0 1 1 3 9v8H6Z M6 17h12',
+        leaf: 'M20 3C8 2 2 8 5 15c3 7 15 5 15-12Z M4 21 16 9',
+        box: 'm3 7 9-4 9 4v10l-9 4-9-4Z M3 7l9 4 9-4 M12 11v10 M7 5l10 4',
+        receipt: 'M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2Z M9 9h6 M9 13h6',
+        users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M16 4a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-3 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+        truck: 'M1 4h13v13H1z M14 8h4l4 4v5h-8 M8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+        clipboard: 'M9 3H5v18h14V3h-4 M9 2h6v4H9z M8 11h8 M8 15h6',
+        sliders: 'M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 10h6 M9 12h6 M17 16h6',
+        flame: 'M12 2c1 6 8 8 8 13a8 8 0 0 1-16 0c0-3 1-5 3-7 0 4 2 5 3 6 2-4 3-7 2-12Z',
+        trash: 'M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7 M14 10v7',
+        plus: 'M12 5v14 M5 12h14',
+        search: 'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+        menu: 'M4 6h16 M4 12h16 M4 18h16',
+        close: 'M6 6l12 12 M6 18 18 6',
+        panel: 'M3 3h18v18H3z M9 3v18',
+        chevron: 'm6 9 6 6 6-6',
+        clock: 'M12 8v5l3 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+        refresh: 'M20 7v5h-5 M4 17v-5h5 M5 8a8 8 0 0 1 13-4l2 3 M4 17l2 3a8 8 0 0 0 13-4',
+        check: 'm5 12 4 4L19 6',
+        alert: 'm12 3 10 18H2Z M12 9v4 M12 17h.01',
+        lock: 'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4',
+        eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+        print: 'M6 9V3h12v6 M6 18H3V9h18v9h-3 M6 14h12v7H6z',
+        plate: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',
+        logout: 'M9 3H3v18h6 M12 12h9 M17 8l4 4-4 4'
+    } %}
+    <svg class="icon {{ class }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ paths[name]|default(paths.plate) }}"/></svg>
+{% endmacro %}

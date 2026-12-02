@@ -1,0 +1,15 @@
+{% extends 'layouts/auth.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% set page_title = 'Connexion' %}
+{% block auth_content %}
+    <p class="eyebrow">BIENVENUE CHEZ MAISON</p><h1>Heureux de vous retrouver.</h1><p class="auth-description">Connectez-vous pour préparer un beau service.</p>
+    {% if error %}<div class="alert alert--danger" id="login-error" role="alert" tabindex="-1" data-error-summary>{{ error }}</div>{% endif %}
+    {% for message in app.flashes('success') %}<div class="alert alert--success" role="status">{{ message }}</div>{% endfor %}
+    <form method="post" action="{{ path('auth_login') }}" data-controller="submit" data-action="submit->submit#start" data-turbo="false">
+        <input type="hidden" name="_csrf_token" value="{{ csrfToken }}">
+        <div class="field"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" value="{{ email }}" required autocomplete="username" placeholder="vous@restaurant.fr" maxlength="255" {% if error %}aria-describedby="login-error"{% endif %}></div>
+        <div class="field" data-controller="password"><label for="password">Mot de passe</label><div class="password-field"><input id="password" type="password" name="password" required autocomplete="current-password" data-password-target="input"><button type="button" class="icon-button" aria-label="Afficher le mot de passe" aria-pressed="false" data-action="password#toggle" data-password-target="toggle">{{ icons.icon('eye') }}</button></div></div>
+        <button type="submit" class="btn btn--primary btn--full" data-submit-target="button"><span class="btn__spinner" aria-hidden="true"></span>Se connecter</button>
+    </form>
+    <p class="auth-help">Vous rejoignez l’équipe ? Utilisez le lien d’invitation envoyé par votre responsable.</p>
+{% endblock %}

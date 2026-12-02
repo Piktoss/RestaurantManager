@@ -1,0 +1,18 @@
+:root { color-scheme: light; font-family: Inter, "Segoe UI", system-ui, sans-serif; color: #222824; background: #F7F6F2; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.error-page { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.25rem; text-align: center; }
+.error-brand { color: #183D32; font: 2.5rem Georgia, serif; text-decoration: none; letter-spacing: -.05em; margin-bottom: 2.5rem; }
+.error-brand span { display: block; font: 600 .625rem "Segoe UI", sans-serif; letter-spacing: .18em; margin-top: .5rem; }
+.error-card { width: min(560px, 100%); padding: 2.5rem 2rem; border: 1px solid #DCE2DA; border-radius: 16px; background: white; }
+.error-code { display: inline-flex; align-items: center; justify-content: center; min-width: 84px; height: 72px; padding: 1rem; background: #EDF2E9; border: 1px solid #DCE2DA; border-radius: 18px; font-size: 1.75rem; font-weight: 600; color: #183D32; font-variant-numeric: tabular-nums; margin-bottom: 1.5rem; }
+.error-eyebrow { font-size: .6875rem; font-weight: 600; letter-spacing: .12em; color: #56635B; margin-bottom: 1rem; }
+h1 { font-size: clamp(1.5rem, 4vw, 1.875rem); letter-spacing: -.03em; line-height: 1.3; margin: 0 0 1rem; }
+p { color: #56635B; line-height: 1.7; font-size: 1rem; margin: 0 0 1.75rem; }
+.error-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; }
+.error-button { display: inline-flex; align-items: center; min-height: 46px; padding: .75rem 1.25rem; background: #183D32; color: white; font-size: .875rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+.error-button:hover { background: #245442; }
+.error-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; color: #183D32; text-underline-offset: 3px; }
+.error-footer { font-size: .8125rem; margin: 2rem 0 0; }
+a:focus-visible { outline: 3px solid #267355; outline-offset: 4px; }
+@media (max-width: 480px) { .error-card { padding: 2rem 1.25rem; } .error-actions { flex-direction: column; } }

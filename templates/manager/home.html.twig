@@ -1,0 +1,16 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Vue d’ensemble' %}
+{% block content %}
+    <div class="page-heading"><div><p class="eyebrow">LE SERVICE, EN UN REGARD</p><h1>Bonjour, {{ app.user.firstName }}.</h1><p class="page-description">Une maison bien orchestrée commence ici.</p></div><span class="date-label">{{ 'now'|date('d/m/Y', 'Africa/Casablanca') }} · Casablanca</span></div>
+    <section class="welcome-panel"><div><span class="eyebrow">CHAQUE DÉTAIL COMPTE</span><h2>Tout est prêt pour<br>un beau service.</h2><p>Gardez le fil, de la réception des produits à la dernière table.</p><a class="btn btn--light" href="{{ path('dining_room') }}">{{ icons.icon('grid') }} Ouvrir la salle</a></div><div class="welcome-mark" aria-hidden="true">{{ icons.icon('plate') }}<span>MAISON<br><small>L’ART DU SERVICE</small></span></div></section>
+    <div class="stat-grid">
+        <a class="stat-card" href="{{ path('dining_room') }}"><div><span>Tables en service</span>{{ icons.icon('grid') }}</div><strong>{{ overview.tables }}</strong><small>Commandes ouvertes</small></a>
+        <a class="stat-card" href="{{ path('kitchen_board') }}"><div><span>À préparer</span>{{ icons.icon('chef') }}</div><strong>{{ overview.tickets.PENDING|default(0) }}</strong><small>{{ overview.tickets.PREPARING|default(0) }} en préparation · {{ overview.tickets.READY|default(0) }} prêts</small></a>
+        <a class="stat-card" href="{{ path('dish_list') }}"><div><span>Plats disponibles</span>{{ icons.icon('book') }}</div><strong>{{ overview.available }}</strong><small>Actifs et disponibles en stock</small></a>
+        <a class="stat-card" href="{{ path('stock_list', {low: 1}) }}"><div><span>Stocks à surveiller</span>{{ icons.icon('box') }}</div><strong>{{ overview.low }}</strong><small>Ingrédients sous leur seuil</small></a>
+    </div>
+    <div class="dashboard-columns"><section class="card"><div class="section-heading"><h2>Les derniers mouvements</h2><a class="text-link" href="{{ path('stock_list') }}">Voir les stocks</a></div>{% if overview.activity %}<ul class="activity-list">{% for event in overview.activity %}<li><span class="activity-icon">{{ icons.icon(event.type == 'PURCHASE' ? 'truck' : (event.type == 'WASTE' ? 'trash' : 'leaf')) }}</span><div><strong>{{ event.name }}</strong><small>{{ event.type|label_fr }} · {{ event.created_at|date('d/m à H:i', 'Africa/Casablanca') }}</small></div><span class="numeric">{{ event.quantity|quantity }} {{ event.unit|label_fr }}</span></li>{% endfor %}</ul>{% else %}{{ ui.empty('L’activité commence avec vous', 'Les mouvements réels du restaurant apparaîtront ici.', 'leaf') }}{% endif %}</section>
+    <section class="card"><div class="section-heading"><h2>Vos raccourcis</h2></div><div class="shortcut-list">{% for route, item in {purchase_new: ['truck', 'Préparer un achat', 'Anticiper les besoins de la cuisine'], production_index: ['flame', 'Lancer une production', 'Préparer, mesurer, enregistrer'], team_index: ['users', 'Réunir votre équipe', 'Inviter et gérer les accès']} %}<a href="{{ path(route) }}">{{ icons.icon(item[0]) }}<span><strong>{{ item[1] }}</strong><small>{{ item[2] }}</small></span></a>{% endfor %}</div></section></div>
+{% endblock %}

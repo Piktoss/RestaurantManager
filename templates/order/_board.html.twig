@@ -1,0 +1,22 @@
+{% import 'components/ui.html.twig' as ui %}
+{% import 'components/icons.html.twig' as icons %}
+<div class="kitchen-board">
+    {% for status, label in {PENDING: 'En attente', PREPARING: 'En préparation', READY: 'Prêts à servir'} %}
+        {% set column = tickets|filter(t => t.status == status) %}
+        <section class="kitchen-column kitchen-column--{{ status|lower }}" aria-label="{{ label }}"><div class="kitchen-column__heading"><h2>{{ label }}</h2><span data-poll-count="{{ status }}">{{ column|length }}</span></div>
+            <div class="kitchen-column__tickets" data-poll-region="{{ status }}">
+                {% for ticket in column %}
+                    <article class="kitchen-ticket" data-poll-key="ticket-{{ ticket.id }}" data-poll-version="{{ ticket.status }}|{{ ticket.quantity }}|{{ ticket.notes|default('') }}|{{ ticket.name }}|{{ ticket.table_number }}|{{ ticket.menu_started ? 'started' : 'not-started' }}">
+                        <div class="kitchen-ticket__top"><strong>Table {{ ticket.table_number }}</strong><time datetime="{{ ticket.created_at|date('c') }}" data-controller="elapsed" data-elapsed-since-value="{{ ticket.created_at|date('c') }}">{{ ticket.created_at|date('H:i', 'Africa/Casablanca') }}</time></div>
+                        {% if ticket.menu_name %}<span class="ticket-menu">{{ ticket.menu_name }}</span>{% endif %}
+                        <h3><span class="ticket-quantity">{{ ticket.quantity }}×</span> {{ ticket.name }}</h3>
+                        {% if ticket.notes %}<p class="kitchen-note">{{ ticket.notes }}</p>{% endif %}
+                        {% if ticketForms[ticket.id] is defined %}{{ ui.form(ticketForms[ticket.id], status == 'PENDING' ? 'Commencer' : 'Marquer prêt', 'primary') }}{% else %}<div class="ready-label">{{ icons.icon('check') }} À remettre en salle</div>{% endif %}
+                        {% if status in ['PREPARING', 'READY'] %}{% if ticket.menu_started %}<small class="subtle-note">Un élément de ce menu est déjà servi. Le menu doit être terminé.</small>{% else %}<a class="ticket-cancel" href="{{ path('kitchen_cancel', {kind: ticket.ordered_menu_id ? 'menu' : 'article', id: ticket.ordered_menu_id|default(ticket.id)}) }}">Annuler {{ ticket.ordered_menu_id ? 'le menu entier' : 'cet article' }}</a>{% endif %}{% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+            <div class="kitchen-empty" data-poll-empty="{{ status }}" {% if column|length %}hidden{% endif %}>{{ icons.icon('plate') }}<p>Aucun ticket {{ status == 'PENDING' ? 'en attente' : (status == 'PREPARING' ? 'en préparation' : 'prêt') }}.</p></div>
+        </section>
+    {% endfor %}
+</div>

@@ -1,0 +1,9 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = 'Stocks' %}
+{% block content %}
+    {{ ui.header('LA JUSTE MESURE', 'Stocks', 'Le stock physique, les réservations et ce qui reste disponible pour le prochain service.') }}
+    {% include 'components/filters.html.twig' with {types: true, stock: true} %}
+    {% if listing.rows %}<div class="card table-card"><div class="table-scroll" role="region" aria-label="État des stocks" tabindex="0"><table><thead><tr><th scope="col">Ingrédient</th><th scope="col">Type</th><th scope="col" class="numeric">Physique</th><th scope="col" class="numeric">Réservé</th><th scope="col" class="numeric">Disponible</th><th scope="col" class="numeric">Seuil d’alerte</th>{% if is_granted('ROLE_MANAGER') %}<th scope="col" class="numeric">Coût / unité</th>{% endif %}<th scope="col"><span class="sr-only">Historique</span></th></tr></thead><tbody>{% for row in listing.rows %}<tr><th scope="row"><a class="row-title" href="{{ path('stock_detail', {id: row.id}) }}">{{ row.name }}</a><small>{{ row.unit|label_fr }}{% if not row.is_active %} · Inactif{% endif %}</small></th><td>{{ ui.badge(row.type) }}</td><td class="numeric">{{ row.stock_quantity|quantity }}</td><td class="numeric">{{ row.reserved_quantity|quantity }}</td><td class="numeric"><strong>{{ row.available_quantity|quantity }}</strong></td><td class="numeric">{{ row.minimum_stock|quantity }}</td>{% if is_granted('ROLE_MANAGER') %}<td class="numeric">{{ row.unit_cost is null ? 'Inconnu' : row.unit_cost|quantity ~ ' MAD' }}</td>{% endif %}<td><a class="text-link" href="{{ path('stock_detail', {id: row.id}) }}">Mouvements</a></td></tr>{% endfor %}</tbody></table></div></div>{% else %}<div class="card">{{ ui.empty('Aucun ingrédient trouvé', 'Ajustez vos filtres pour retrouver les stocks.', 'box') }}</div>{% endif %}
+    {% include 'components/pagination.html.twig' %}
+{% endblock %}

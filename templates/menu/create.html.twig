@@ -1,0 +1,9 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/icons.html.twig' as icons %}
+{% import 'components/ui.html.twig' as ui %}
+{% set page_title = title %}
+{% block content %}
+    <a class="back-link" href="{{ path(back) }}">Revenir à la liste</a>
+    {{ ui.header('LES DÉTAILS FONT LA DIFFÉRENCE', title, subtitle) }}
+    <div class="form-layout"><section class="card form-card">{{ ui.form(form) }}</section><aside class="context-card">{{ icons.icon('leaf') }}<h2>Le soin du détail.</h2><p>Renseignez les informations avec précision. Les messages sous chaque champ vous guident si une correction est nécessaire.</p><p>Les quantités de recette utilisent les unités indiquées : grammes, millilitres ou pièces.</p></aside></div>
+{% endblock %}
