@@ -22,8 +22,8 @@ final class UserFixturesTest extends FixtureDatabaseTestCase
             self::assertTrue($user->isActive);
             self::assertSame($role, $user->role);
             self::assertNotSame($password, $user->passwordHash);
-            self::assertTrue($hasher->isPasswordValid(UserFixtures::passwordUser($user), $password));
-            self::assertFalse($hasher->isPasswordValid(UserFixtures::passwordUser($user), 'invalid-demo-password'));
+            self::assertTrue($hasher->isPasswordValid($user, $password));
+            self::assertFalse($hasher->isPasswordValid($user, 'invalid-demo-password'));
         }
 
         self::assertSame(0, (int) $this->database->fetchOne('SELECT count(*) FROM user_invitation'));

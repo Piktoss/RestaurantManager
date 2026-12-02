@@ -34,6 +34,33 @@ when@dev:
 
 when@test:
     services:
+        # Business services have no HTTP adapters until Plan 05. Keep their actual
+        # autowired entry points accessible to service-level integration tests.
+        App\Shared\Service\:
+            resource: '../src/Shared/Service/'
+            public: true
+            autowire: true
+            autoconfigure: true
+        App\Menu\Service\:
+            resource: '../src/Menu/Service/'
+            public: true
+            autowire: true
+            autoconfigure: true
+        App\Stock\Service\:
+            resource: '../src/Stock/Service/'
+            public: true
+            autowire: true
+            autoconfigure: true
+        App\Purchasing\Service\:
+            resource: '../src/Purchasing/Service/'
+            public: true
+            autowire: true
+            autoconfigure: true
+        App\Order\Service\:
+            resource: '../src/Order/Service/'
+            public: true
+            autowire: true
+            autoconfigure: true
         App\:
             resource: '../src/*/DataFixtures/*Fixtures.php'
             autowire: true

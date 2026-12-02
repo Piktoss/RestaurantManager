@@ -10,7 +10,6 @@ use DateTimeImmutable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
 final class UserFixtures extends Fixture
 {
@@ -36,26 +35,11 @@ final class UserFixtures extends Fixture
                 $role,
                 createdAt: new DateTimeImmutable('2026-11-29T12:00:00+00:00'),
             );
-            $user->passwordHash = $this->passwordHasher->hashPassword(self::passwordUser($user), $password);
+            $user->passwordHash = $this->passwordHasher->hashPassword($user, $password);
             $manager->persist($user);
-            $this->addReference('user.'.$key, $user);
+            $this->addReference('user.' . $key, $user);
         }
 
         $manager->flush();
-    }
-
-    /** Approved fixture-only adapter: the persistence model is not a security user yet. */
-    public static function passwordUser(User $user): PasswordAuthenticatedUserInterface
-    {
-        return new class ($user) implements PasswordAuthenticatedUserInterface {
-            public function __construct(private readonly User $user)
-            {
-            }
-
-            public function getPassword(): ?string
-            {
-                return $this->user->passwordHash;
-            }
-        };
     }
 }

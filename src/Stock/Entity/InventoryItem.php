@@ -27,8 +27,8 @@ class InventoryItem
         public Ingredient $ingredient,
         #[ORM\Column(type: Types::DECIMAL, precision: 20, scale: 3)]
         public string $expectedQuantity,
-        #[ORM\Column(type: Types::DECIMAL, precision: 20, scale: 3)]
-        public string $countedQuantity,
+        #[ORM\Column(type: Types::DECIMAL, precision: 20, scale: 3, nullable: true)]
+        public ?string $countedQuantity = null,
     ) {
         $inventory->getItems()->add($this);
     }
