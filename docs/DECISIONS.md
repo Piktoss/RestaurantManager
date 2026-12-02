@@ -264,3 +264,27 @@ Database triggers calculate availability for one portion using only direct recip
   Syntax/container/template/asset checks and public-page HTTP/visual diagnostics
   are documented separately from unverified business journeys in
   [MANUAL-TESTING.md](MANUAL-TESTING.md). Stop after Plan 05 for owner validation.
+
+## Docker demonstration startup
+
+- The requested delivery setup runs the entire application with
+  `docker compose up --build -d --wait --remove-orphans`. Apache/PHP, PostgreSQL
+  and the existing `mailer` service form one stack; the old duplicate `mailpit`
+  service is removed. Application and inbox ports default to 8080 and 8025.
+- The PHP 8.4 image installs the locked development dependencies and runs in dev
+  with debug disabled because fixture discovery is intentionally dev/test only.
+  Importmap downloads, bundle assets and AssetMapper compilation happen during
+  image build; initialization needs no frontend downloads or host PHP/Node.
+- The runtime initializer uses Symfony's configured connection as its only
+  database configuration, verifies authenticated access and serializes migrations
+  and seeding with PostgreSQL advisory lock `(33705, 2)`. Historical migrations,
+  entities and fixture datasets are unchanged.
+- With the demo flag enabled, fixtures run only after every mapped domain table
+  has been checked for rows. Doctrine's fixture transaction inserts into this
+  empty database with purging disabled. Existing domain rows always skip seeding;
+  a migrated but empty database can retry after an interrupted first start.
+  `LOAD_DEMO_FIXTURES=0` applies migrations without demo inserts.
+- Database defaults retain the original `app` / `!ChangeMe!` credentials. Changing
+  PostgreSQL initialization variables does not update passwords in an existing
+  volume. Named volumes persist across restarts and ordinary `compose down`.
+  This local demo setup does not replace the production deployment requirements.
