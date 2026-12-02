@@ -1,6 +1,8 @@
 doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
+        # Messenger provisions its transport table independently of domain migrations.
+        schema_filter: '~^(?!messenger_messages$)~'
 
         # IMPORTANT: You MUST configure your server version,
         # either here or in the DATABASE_URL env var (see .env file)
@@ -12,13 +14,32 @@ doctrine:
         naming_strategy: doctrine.orm.naming_strategy.underscore
         identity_generation_preferences:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
-        auto_mapping: true
         mappings:
-            App:
+            Auth:
                 type: attribute
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
+                dir: '%kernel.project_dir%/src/Auth/Entity'
+                prefix: 'App\Auth\Entity'
+            Menu:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Menu/Entity'
+                prefix: 'App\Menu\Entity'
+            Order:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Order/Entity'
+                prefix: 'App\Order\Entity'
+            Purchasing:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Purchasing/Entity'
+                prefix: 'App\Purchasing\Entity'
+            Stock:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Stock/Entity'
+                prefix: 'App\Stock\Entity'
 
 when@test:
     doctrine:
